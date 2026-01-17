@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Design Challenge | Health Services Administration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FAF8F5;
+            --warm-white: #FFFEFA;
+            --ink: #1a1a1a;
+            --ink-light: #4a4a4a;
+            --ink-faded: #8a8a8a;
+            --accent: #2D5A4A;
+            --accent-light: #3D7A6A;
+            --accent-pale: #E8F0ED;
+            --correct: #2D5A4A;
+            --correct-bg: #E8F0ED;
+            --incorrect: #8B3A3A;
+            --incorrect-bg: #F5EAEA;
+            --border: #E5E2DD;
+            --shadow: rgba(26, 26, 26, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: var(--warm-white);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .header-subtitle {
+            font-size: 0.85rem;
+            color: var(--ink-faded);
+            margin-top: 0.25rem;
+        }
+
+        .score-display {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-faded);
+            margin-bottom: 0.25rem;
+        }
+
+        .score-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .streak-value {
+            color: var(--ink);
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar - Decision Tree */
+        .sidebar {
+            background: var(--warm-white);
+            border-right: 1px solid var(--border);
+            padding: 1.5rem;
+            overflow-y: auto;
+            max-height: calc(100vh - 80px);
+        }
+
+        .sidebar-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tree-category {
+            margin-bottom: 1.25rem;
+        }
+
+        .tree-category-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-faded);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .tree-question {
+            font-size: 0.85rem;
+            color: var(--ink-light);
+            margin-bottom: 0.5rem;
+            padding-left: 0.75rem;
+            border-left: 2px solid var(--border);
+        }
+
+        .tree-designs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.5rem;
+            padding-left: 0.75rem;
+        }
+
+        .tree-design-tag {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            background: var(--accent-pale);
+            color: var(--accent);
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        .tree-branch {
+            margin-left: 0.75rem;
+            padding-left: 0.75rem;
+            border-left: 1px dashed var(--border);
+            margin-top: 0.5rem;
+        }
+
+        .tree-branch-label {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        /* Quiz Area */
+        .quiz-area {
+            padding: 2.5rem 3rem;
+            max-width: 900px;
+        }
+
+        /* Start Screen */
+        .start-screen {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .start-screen h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .start-screen p {
+            color: var(--ink-light);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .start-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: inherit;
+        }
+
+        .start-btn:hover {
+            background: var(--accent-light);
+        }
+
+        /* Question Display */
+        .question-container {
+            display: none;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .question-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--ink-faded);
+            margin-bottom: 0.75rem;
+        }
+
+        .scenario-box {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .scenario-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-faded);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .scenario-text {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: var(--ink);
+        }
+
+        .prompt-text {
+            font-size: 0.95rem;
+            color: var(--ink-light);
+            margin-bottom: 1rem;
+        }
+
+        /* Answer Options */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .option-btn {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--ink);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--accent);
+            background: var(--accent-pale);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct);
+            color: var(--correct);
+        }
+
+        .option-btn.incorrect {
+            background: var(--incorrect-bg);
+            border-color: var(--incorrect);
+            color: var(--incorrect);
+        }
+
+        .option-btn.reveal-correct {
+            background: var(--correct-bg);
+            border-color: var(--correct);
+            color: var(--correct);
+        }
+
+        /* Feedback */
+        .feedback-box {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .feedback-box.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-box.correct {
+            background: var(--correct-bg);
+            border: 1px solid var(--correct);
+        }
+
+        .feedback-box.incorrect {
+            background: var(--incorrect-bg);
+            border: 1px solid var(--incorrect);
+        }
+
+        .feedback-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feedback-box.correct .feedback-title {
+            color: var(--correct);
+        }
+
+        .feedback-box.incorrect .feedback-title {
+            color: var(--incorrect);
+        }
+
+        .feedback-text {
+            font-size: 0.9rem;
+            color: var(--ink-light);
+            line-height: 1.6;
+        }
+
+        .next-btn {
+            margin-top: 1.5rem;
+            background: var(--ink);
+            color: white;
+            border: none;
+            padding: 0.85rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: inherit;
+        }
+
+        .next-btn:hover {
+            background: var(--ink-light);
+        }
+
+        /* Results Screen */
+        .results-screen {
+            display: none;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .results-screen.active {
+            display: block;
+        }
+
+        .results-score {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .results-label {
+            font-size: 1.1rem;
+            color: var(--ink-light);
+            margin-bottom: 2rem;
+        }
+
+        .results-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.75rem;
+            font-weight: 500;
+        }
+
+        .stat-value.correct-stat {
+            color: var(--correct);
+        }
+
+        .stat-value.incorrect-stat {
+            color: var(--incorrect);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--ink-faded);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .restart-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: inherit;
+            margin-right: 1rem;
+        }
+
+        .restart-btn:hover {
+            background: var(--accent-light);
+        }
+
+        .review-btn {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--border);
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .review-btn:hover {
+            border-color: var(--ink);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .quiz-area {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* Review Mode */
+        .review-container {
+            display: none;
+        }
+
+        .review-container.active {
+            display: block;
+        }
+
+        .review-item {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-item.was-correct {
+            border-left: 4px solid var(--correct);
+        }
+
+        .review-item.was-incorrect {
+            border-left: 4px solid var(--incorrect);
+        }
+
+        .review-scenario {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .review-answer {
+            font-size: 0.85rem;
+            color: var(--ink-light);
+        }
+
+        .review-answer strong {
+            color: var(--correct);
+        }
+
+        .review-your-answer {
+            color: var(--incorrect);
+        }
+
+        .back-btn {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            font-family: inherit;
+        }
+
+        .back-btn:hover {
+            border-color: var(--ink);
+        }
+
+        .toggle-sidebar-btn {
+            display: none;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        @media (max-width: 1024px) {
+            .toggle-sidebar-btn {
+                display: inline-block;
+                margin-bottom: 1rem;
+            }
+            
+            .sidebar.mobile-show {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 320px;
+                height: 100vh;
+                z-index: 1000;
+                box-shadow: 4px 0 20px var(--shadow);
+            }
+            
+            .sidebar-close {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: var(--ink-faded);
+            }
+        }
+
+        .sidebar-close {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div>
+            <h1>Research Design Challenge</h1>
+            <p class="header-subtitle">Health Services Administration</p>
+        </div>
+        <div class="score-display">
+            <div class="score-item">
+                <div class="score-label">Score</div>
+                <div class="score-value" id="score">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Streak</div>
+                <div class="score-value streak-value" id="streak">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Question</div>
+                <div class="score-value streak-value" id="question-count">0/105</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <button class="sidebar-close" id="sidebar-close">&times;</button>
+            <h2 class="sidebar-title">Decision Tree Reference</h2>
+            
+            <div class="tree-category">
+                <div class="tree-category-title">First Question</div>
+                <div class="tree-question">Can you randomize exposure/intervention assignment?</div>
+                
+                <div class="tree-branch">
+                    <div class="tree-branch-label">YES → Experimental</div>
+                    <div class="tree-designs">
+                        <span class="tree-design-tag">RCT</span>
+                        <span class="tree-design-tag">Cluster RCT</span>
+                        <span class="tree-design-tag">Crossover</span>
+                        <span class="tree-design-tag">Factorial</span>
+                        <span class="tree-design-tag">Stepped-Wedge</span>
+                    </div>
+                </div>
+                
+                <div class="tree-branch">
+                    <div class="tree-branch-label">NO, but intervention exists → Quasi-Experimental</div>
+                    <div class="tree-designs">
+                        <span class="tree-design-tag">Diff-in-Diff</span>
+                        <span class="tree-design-tag">ITS</span>
+                        <span class="tree-design-tag">Regression Discontinuity</span>
+                        <span class="tree-design-tag">Pre-Post w/ Comparison</span>
+                        <span class="tree-design-tag">Natural Experiment</span>
+                    </div>
+                </div>
+                
+                <div class="tree-branch">
+                    <div class="tree-branch-label">NO intervention → Observational</div>
+                    <div class="tree-designs">
+                        <span class="tree-design-tag">Cohort</span>
+                        <span class="tree-design-tag">Case-Control</span>
+                        <span class="tree-design-tag">Cross-Sectional</span>
+                        <span class="tree-design-tag">Ecological</span>
+                        <span class="tree-design-tag">Case Series</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tree-category">
+                <div class="tree-category-title">Experimental Designs</div>
+                <div class="tree-question">RCT: Individual randomization to intervention/control</div>
+                <div class="tree-question">Cluster RCT: Randomize groups (hospitals, clinics), measure at group level</div>
+                <div class="tree-question">Crossover: Same subjects receive both conditions sequentially</div>
+                <div class="tree-question">Factorial: Test 2+ interventions simultaneously in combinations</div>
+                <div class="tree-question">Stepped-Wedge: All clusters get intervention, but rollout is staggered</div>
+            </div>
+
+            <div class="tree-category">
+                <div class="tree-category-title">Quasi-Experimental Designs</div>
+                <div class="tree-question">Diff-in-Diff: Compare trends in treatment vs control group before/after</div>
+                <div class="tree-question">ITS: Single group, many time points, look for level/slope change</div>
+                <div class="tree-question">Regression Discontinuity: Compare units just above/below a threshold</div>
+                <div class="tree-question">Pre-Post w/ Comparison: Before/after with non-equivalent control</div>
+                <div class="tree-question">Natural Experiment: Exploit exogenous shock or event</div>
+            </div>
+
+            <div class="tree-category">
+                <div class="tree-category-title">Observational Designs</div>
+                <div class="tree-question">Prospective Cohort: Enroll, then follow forward in time</div>
+                <div class="tree-question">Retrospective Cohort: Use historical data, follow from past exposure</div>
+                <div class="tree-question">Case-Control: Start with outcome, look back at exposure</div>
+                <div class="tree-question">Nested Case-Control: Case-control within existing cohort</div>
+                <div class="tree-question">Case-Cohort: Random subcohort + all cases from cohort</div>
+                <div class="tree-question">Cross-Sectional: Exposure and outcome measured simultaneously</div>
+                <div class="tree-question">Ecological: Aggregate-level data only</div>
+                <div class="tree-question">Case Series: Describe characteristics of cases, no comparison</div>
+            </div>
+
+            <div class="tree-category">
+                <div class="tree-category-title">Secondary Research</div>
+                <div class="tree-question">Systematic Review: Comprehensive search, critical appraisal</div>
+                <div class="tree-question">Meta-Analysis: Quantitative pooling of effect sizes</div>
+                <div class="tree-question">Scoping Review: Map literature, identify gaps</div>
+            </div>
+        </aside>
+
+        <main class="quiz-area">
+            <button class="toggle-sidebar-btn" id="toggle-sidebar">Show Decision Tree</button>
+            
+            <!-- Start Screen -->
+            <div class="start-screen" id="start-screen">
+                <h2>Match the Scenario to the Study Design</h2>
+                <p>You will be presented with 105 research scenarios from health services administration. Use the decision tree to identify the correct study design for each scenario.</p>
+                <p style="font-size: 0.9rem; color: var(--ink-faded); margin-bottom: 1.5rem;">Points: +10 for correct answers. Streak bonus: +2 for each consecutive correct answer.</p>
+                <button class="start-btn" id="start-btn">Begin Challenge</button>
+            </div>
+
+            <!-- Question Container -->
+            <div class="question-container" id="question-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                
+                <div class="question-number" id="question-number">Question 1 of 105</div>
+                
+                <div class="scenario-box">
+                    <div class="scenario-label">Research Scenario</div>
+                    <p class="scenario-text" id="scenario-text"></p>
+                </div>
+                
+                <p class="prompt-text">What study design best fits this scenario?</p>
+                
+                <div class="options-grid" id="options-grid"></div>
+                
+                <div class="feedback-box" id="feedback-box">
+                    <div class="feedback-title" id="feedback-title"></div>
+                    <p class="feedback-text" id="feedback-text"></p>
+                </div>
+                
+                <button class="next-btn" id="next-btn" style="display: none;">Next Question</button>
+            </div>
+
+            <!-- Results Screen -->
+            <div class="results-screen" id="results-screen">
+                <div class="results-score" id="final-score">0</div>
+                <div class="results-label">Final Score</div>
+                
+                <div class="results-stats">
+                    <div class="stat-item">
+                        <div class="stat-value correct-stat" id="correct-count">0</div>
+                        <div class="stat-label">Correct</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value incorrect-stat" id="incorrect-count">0</div>
+                        <div class="stat-label">Incorrect</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="best-streak">0</div>
+                        <div class="stat-label">Best Streak</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="accuracy">0%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+                
+                <button class="restart-btn" id="restart-btn">Play Again</button>
+                <button class="review-btn" id="review-btn">Review Answers</button>
+            </div>
+
+            <!-- Review Container -->
+            <div class="review-container" id="review-container">
+                <button class="back-btn" id="back-btn">← Back to Results</button>
+                <h2 style="font-family: 'Crimson Pro', serif; margin-bottom: 1.5rem;">Review Your Answers</h2>
+                <div id="review-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const scenarios = [
+            // Experimental - RCT
+            { id: 1, text: "A hospital randomly assigns 500 diabetic patients to either a nurse-led care coordination program or usual care to measure HbA1c reduction at 6 months.", answer: "Randomized Controlled Trial", explanation: "Individual patients are randomly assigned to treatment or control conditions with a measured outcome." },
+            { id: 2, text: "Researchers randomly assign 30 primary care clinics to implement a new depression screening protocol or continue standard practice, measuring diagnosis rates.", answer: "Cluster Randomized Trial", explanation: "Clinics (clusters) are the unit of randomization, not individual patients." },
+            { id: 37, text: "A health system randomly assigns 1,200 patients with heart failure to receive either home telemonitoring or standard outpatient follow-up, measuring 30-day readmission rates.", answer: "Randomized Controlled Trial", explanation: "Individual patients are randomized to intervention or control with a clear outcome measure." },
+            { id: 38, text: "Researchers randomly assign 400 emergency department patients to receive discharge instructions via video or written handout, measuring comprehension scores.", answer: "Randomized Controlled Trial", explanation: "Patients are individually randomized to different instructional methods." },
+            
+            // Experimental - Cluster RCT
+            { id: 3, text: "Twenty nursing homes are randomly assigned to a fall prevention bundle or control condition. Researchers measure fall rates per facility.", answer: "Cluster Randomized Trial", explanation: "Facilities are randomized as clusters, and outcomes are measured at the facility level." },
+            { id: 4, text: "Forty physician practices are randomized to receive an EHR-based prescribing alert system or not, measuring opioid prescription rates at the practice level.", answer: "Cluster Randomized Trial", explanation: "Practices are the unit of randomization, with practice-level outcome measurement." },
+            { id: 39, text: "Sixteen hospital units are randomized to implement hourly nurse rounding or continue usual practice. Patient call light usage is measured at the unit level.", answer: "Cluster Randomized Trial", explanation: "Hospital units are randomized as clusters with unit-level outcome measurement." },
+            { id: 40, text: "Thirty federally qualified health centers are randomized to receive a quality improvement coaching intervention or not, measuring diabetes control rates.", answer: "Cluster Randomized Trial", explanation: "Health centers are the unit of randomization." },
+            
+            // Experimental - Crossover
+            { id: 5, text: "Twelve patients with chronic pain receive Treatment A for 8 weeks, a washout period, then Treatment B for 8 weeks. Pain scores are compared within patients.", answer: "Crossover Trial", explanation: "Same patients receive both treatments sequentially, serving as their own controls." },
+            { id: 6, text: "A hospital tests two shift scheduling models. Unit A uses Model 1 for 3 months then Model 2. Unit B does the reverse. Nurse burnout is measured.", answer: "Crossover Trial", explanation: "Units receive both interventions in sequence, allowing within-unit comparisons." },
+            { id: 41, text: "Eight pharmacists alternate between using a clinical decision support tool and not using it across two-week periods. Medication error rates are compared within pharmacists.", answer: "Crossover Trial", explanation: "Same pharmacists experience both conditions sequentially." },
+            
+            // Experimental - Factorial
+            { id: 7, text: "Researchers test two interventions simultaneously: (1) patient education vs. none and (2) text reminders vs. none. Patients are assigned to one of four groups to measure appointment adherence.", answer: "Factorial Design", explanation: "Two interventions are tested simultaneously in a 2x2 design with four groups." },
+            
+            // Experimental - Stepped-Wedge
+            { id: 8, text: "Ten hospitals will implement a sepsis bundle, but rollout is staggered. Every 3 months, two more hospitals begin implementation until all are using it. Mortality is tracked throughout.", answer: "Stepped-Wedge Trial", explanation: "All sites receive the intervention eventually, but implementation is staggered over time." },
+            { id: 42, text: "Six emergency departments will adopt a new triage algorithm. Implementation is staggered monthly. Patient wait times and outcomes are tracked continuously across all sites.", answer: "Stepped-Wedge Trial", explanation: "Staggered rollout to all sites with continuous outcome measurement." },
+            { id: 43, text: "Twelve rural clinics sequentially implement telemedicine consultations over 18 months. Specialist referral completion rates are measured throughout.", answer: "Stepped-Wedge Trial", explanation: "Sequential implementation across all clinics with ongoing measurement." },
+            
+            // Quasi-Experimental - Difference-in-Differences
+            { id: 9, text: "A state expanded Medicaid in 2014. You compare hospital uncompensated care trends in that state versus neighboring non-expansion states before and after 2014.", answer: "Difference-in-Differences", explanation: "Comparing trends between treatment and control groups before and after a policy change." },
+            { id: 10, text: "One health system implemented value-based purchasing in 2018. You compare readmission trends to a similar health system that did not, using 2015-2021 data.", answer: "Difference-in-Differences", explanation: "Parallel trends comparison between adopters and non-adopters across time." },
+            { id: 11, text: "A city banned sugary drink sales in hospitals. You compare employee BMI trends to employees at hospitals in cities without the ban.", answer: "Difference-in-Differences", explanation: "Treatment vs. control group comparison before and after the policy intervention." },
+            { id: 44, text: "California mandated nurse staffing ratios in 2004. You compare patient outcomes in California hospitals to Texas hospitals before and after implementation.", answer: "Difference-in-Differences", explanation: "State-level policy comparison using another state as control." },
+            { id: 45, text: "One ACO adopted bundled payments for hip replacements. You compare cost trends to similar ACOs that maintained fee-for-service.", answer: "Difference-in-Differences", explanation: "Comparing adopters to non-adopters before and after the change." },
+            { id: 46, text: "A hospital system implemented a workplace violence prevention program across five facilities but not three others. You compare injury rates before and after across both groups.", answer: "Difference-in-Differences", explanation: "Within-system comparison using facilities that did not implement as controls." },
+            { id: 47, text: "CMS expanded telehealth coverage in March 2020. You compare telehealth utilization trends in Medicare versus commercial insurance before and after the policy change.", answer: "Difference-in-Differences", explanation: "Using a population not affected by the policy as a comparison group." },
+            { id: 48, text: "A state required price transparency for imaging services. You compare MRI prices in that state versus neighboring states before and after the mandate.", answer: "Difference-in-Differences", explanation: "Cross-state comparison around a policy change." },
+            { id: 49, text: "Three hospitals merged into a single system. You compare quality metrics to non-merging hospitals in the same market before and after consolidation.", answer: "Difference-in-Differences", explanation: "Comparing merged hospitals to non-merged controls over time." },
+            { id: 100, text: "A state required informed consent for certain procedures. You compare rates before and after, but also compare to procedures not covered by the law within the same hospitals.", answer: "Difference-in-Differences", explanation: "Within-hospital comparison using unaffected procedures as controls." },
+            
+            // Quasi-Experimental - Interrupted Time Series
+            { id: 12, text: "You have 60 months of monthly emergency department visit data. A new fast-track unit opened in month 30. You assess whether wait times changed after implementation.", answer: "Interrupted Time Series", explanation: "Long time series with a known intervention point, looking for level or slope changes." },
+            { id: 13, text: "A hospital implemented a hand hygiene monitoring system. Using 48 months of hospital-acquired infection rates, you examine whether the trend changed post-implementation.", answer: "Interrupted Time Series", explanation: "Single group with many time points before and after intervention." },
+            { id: 14, text: "Medicare changed reimbursement for joint replacements in April 2016. You analyze monthly cost data from 2013-2019 to detect a level or slope change.", answer: "Interrupted Time Series", explanation: "Time series analysis around a known policy implementation date." },
+            { id: 50, text: "A hospital banned pharmaceutical sales representatives in month 24. You analyze 60 months of brand-name prescribing data to detect changes in trend.", answer: "Interrupted Time Series", explanation: "Long time series examining prescribing patterns around an intervention point." },
+            { id: 51, text: "A state implemented a prescription drug monitoring program. Using 72 months of opioid dispensing data, you assess whether the policy altered prescribing patterns.", answer: "Interrupted Time Series", explanation: "Time series analysis of prescribing data around policy implementation." },
+            { id: 52, text: "CMS introduced Hospital Compare public reporting in 2005. You examine 10 years of monthly mortality data to detect level or slope changes at implementation.", answer: "Interrupted Time Series", explanation: "Long time series examining the effect of a transparency intervention." },
+            { id: 53, text: "An ED implemented split-flow patient processing. You have 36 months of weekly door-to-provider times before and after to assess impact.", answer: "Interrupted Time Series", explanation: "Time series with frequent measurements around a process change." },
+            { id: 54, text: "A health system launched a sepsis alert in the EHR. You analyze monthly sepsis mortality rates across 48 months spanning the implementation.", answer: "Interrupted Time Series", explanation: "Monthly data series examining outcomes before and after an alert system launch." },
+            { id: 55, text: "A state passed certificate-of-need reform. You examine yearly ambulatory surgery center openings over 20 years to detect a change after the law.", answer: "Interrupted Time Series", explanation: "Time series of market entry around a regulatory change." },
+            { id: 99, text: "You have annual hospital financial data for 10 years. A policy changed in year 5. You have no comparison group. You fit a regression with a dummy variable for post-policy years.", answer: "Interrupted Time Series", explanation: "Single-group time series analysis without a comparison group is a weak ITS design." },
+            
+            // Quasi-Experimental - Regression Discontinuity
+            { id: 15, text: "Hospitals with mortality rates above a threshold face financial penalties. You compare quality improvement investments in hospitals just above versus just below the cutoff.", answer: "Regression Discontinuity", explanation: "Exploiting a threshold-based assignment rule to compare units just above and below." },
+            { id: 16, text: "Patients with a BMI at or above 40 qualify for bariatric surgery coverage. You compare weight loss outcomes for patients just above versus just below the threshold.", answer: "Regression Discontinuity", explanation: "Threshold-based eligibility creates a natural comparison at the cutoff." },
+            { id: 56, text: "Medicare eligibility begins at age 65. You compare healthcare utilization and spending for patients just under versus just over 65.", answer: "Regression Discontinuity", explanation: "Age-based eligibility threshold allows comparison at the cutoff." },
+            { id: 57, text: "Hospitals with fewer than 25 beds qualify for Critical Access Hospital designation. You compare financial performance of hospitals just above versus just below the threshold.", answer: "Regression Discontinuity", explanation: "Bed count threshold creates a natural discontinuity for comparison." },
+            { id: 58, text: "A readmission penalty applies to hospitals in the top quartile of risk-adjusted rates. You compare quality improvement spending for hospitals just inside versus just outside the penalty zone.", answer: "Regression Discontinuity", explanation: "Penalty threshold allows comparison of hospitals near the cutoff." },
+            { id: 59, text: "Medicaid income eligibility has a defined cutoff. You compare preventive care utilization for families just above versus just below the threshold.", answer: "Regression Discontinuity", explanation: "Income threshold for eligibility creates a natural experiment at the boundary." },
+            { id: 101, text: "Patients with HbA1c above 9% were enrolled in a disease management program. You compare outcomes for patients just above versus just below 9%.", answer: "Regression Discontinuity", explanation: "Clinical threshold for program enrollment allows boundary comparison." },
+            
+            // Quasi-Experimental - Pre-Post with Comparison
+            { id: 17, text: "A hospital implemented bedside shift reporting. You measure patient satisfaction before and after, comparing to a similar unit that did not implement the change.", answer: "Pre-Post with Comparison Group", explanation: "Before/after measurement with a non-randomized comparison group." },
+            { id: 60, text: "One clinic implemented team-based care. You compare patient satisfaction before and after to a nearby clinic that maintained the traditional model.", answer: "Pre-Post with Comparison Group", explanation: "Pre-post design with a non-equivalent comparison clinic." },
+            { id: 61, text: "A hospital adopted an antimicrobial stewardship program. You compare antibiotic days of therapy before and after versus a sister hospital without the program.", answer: "Pre-Post with Comparison Group", explanation: "Before/after with a comparison facility that did not implement." },
+            { id: 104, text: "A hospital piloted a new discharge process on one unit, then rolled it out hospital-wide. You only have post-implementation data for both periods.", answer: "Pre-Post with Comparison Group", explanation: "Without pre-implementation data for the comparison period, this is a weak pre-post design." },
+            
+            // Quasi-Experimental - Natural Experiment
+            { id: 18, text: "A hurricane forced one hospital to close, shifting patients to nearby facilities. You examine how the sudden volume increase affected quality at receiving hospitals.", answer: "Natural Experiment", explanation: "An exogenous shock creates an unplanned intervention to study." },
+            { id: 19, text: "A state unexpectedly lost its only rural trauma center. You study changes in trauma mortality using neighboring states as controls.", answer: "Natural Experiment", explanation: "Unexpected closure provides a natural experiment in access changes." },
+            { id: 62, text: "A large insurer unexpectedly exited a state's ACA marketplace. You study how the sudden coverage disruption affected ED utilization compared to states with stable markets.", answer: "Natural Experiment", explanation: "Unexpected market exit creates a natural experiment in coverage effects." },
+            { id: 63, text: "A physician group abruptly closed due to bankruptcy. You examine how patients attributed to that group fared compared to similar patients at stable practices.", answer: "Natural Experiment", explanation: "Unexpected practice closure is an exogenous shock affecting patient care." },
+            { id: 64, text: "COVID-19 forced rapid telemedicine adoption. You compare outcomes for conditions managed via telemedicine versus in-person during the period when the choice was driven by circumstance rather than preference.", answer: "Natural Experiment", explanation: "Pandemic-driven adoption created quasi-random variation in care delivery." },
+            { id: 65, text: "A cyberattack shut down a hospital's EHR for three weeks. You study medication error rates during the downtime compared to the same period at unaffected hospitals.", answer: "Natural Experiment", explanation: "Unexpected EHR outage creates a natural experiment in technology dependence." },
+            
+            // Observational - Prospective Cohort
+            { id: 20, text: "You enroll 2,000 nurses and follow them for 5 years, measuring work hours and tracking incident cardiovascular disease.", answer: "Prospective Cohort", explanation: "Participants enrolled at baseline and followed forward to observe outcomes." },
+            { id: 21, text: "Researchers recruit 1,500 patients discharged from the ICU and follow them for 12 months to identify predictors of hospital readmission.", answer: "Prospective Cohort", explanation: "Forward-looking follow-up from enrollment to outcome occurrence." },
+            { id: 66, text: "You recruit 3,000 healthcare workers at the start of the pandemic and follow them for two years, measuring infection control behaviors and tracking COVID-19 infections.", answer: "Prospective Cohort", explanation: "Enrolled at baseline with prospective follow-up for outcomes." },
+            { id: 67, text: "Researchers enroll 1,000 patients starting dialysis and follow them for three years to identify factors predicting transplant waitlist placement.", answer: "Prospective Cohort", explanation: "Cohort enrolled at a clinical milestone and followed prospectively." },
+            { id: 68, text: "A study enrolls 500 medical residents at internship start and follows them monthly to examine how duty hour violations relate to subsequent burnout.", answer: "Prospective Cohort", explanation: "Prospective enrollment with ongoing exposure and outcome measurement." },
+            
+            // Observational - Retrospective Cohort
+            { id: 22, text: "Using claims data from 2015-2022, you identify patients who received a new surgical technique versus the traditional approach and compare complication rates.", answer: "Retrospective Cohort", explanation: "Historical data used to compare exposed and unexposed groups over time." },
+            { id: 23, text: "You pull EHR data to identify patients exposed to a recalled medication and those who were not, then track subsequent liver failure diagnoses.", answer: "Retrospective Cohort", explanation: "Looking back in time to identify exposure and follow to outcome." },
+            { id: 69, text: "Using a national surgical database, you identify patients who received robotic surgery versus open surgery for prostatectomy between 2015-2020 and compare long-term outcomes.", answer: "Retrospective Cohort", explanation: "Historical comparison of surgical techniques using existing data." },
+            { id: 70, text: "You analyze five years of EHR data to compare 30-day mortality for sepsis patients who received antibiotics within one hour versus those with delayed administration.", answer: "Retrospective Cohort", explanation: "Retrospective comparison of treatment timing and outcomes." },
+            { id: 71, text: "Using claims data, you identify patients who filled prescriptions at mail-order versus retail pharmacies and compare medication adherence over 12 months.", answer: "Retrospective Cohort", explanation: "Historical comparison of pharmacy type and adherence outcomes." },
+            { id: 72, text: "You examine discharge records to compare readmission rates for patients discharged on weekends versus weekdays.", answer: "Retrospective Cohort", explanation: "Retrospective comparison based on discharge timing." },
+            { id: 73, text: "Using tumor registry data, you compare survival for cancer patients treated at high-volume versus low-volume hospitals.", answer: "Retrospective Cohort", explanation: "Historical comparison of hospital volume and patient outcomes." },
+            { id: 103, text: "You pull five years of data to examine whether patients who chose hospice had different end-of-life costs than those who did not.", answer: "Retrospective Cohort", explanation: "Retrospective comparison with significant selection bias concerns." },
+            { id: 105, text: "A researcher analyzes CMS data to track 10,000 patients from hospitalization through 90 days post-discharge, but all data was collected retrospectively from existing records.", answer: "Retrospective Cohort", explanation: "Using existing data to follow patients over time makes this retrospective, not cross-sectional." },
+            
+            // Observational - Bidirectional Cohort
+            { id: 74, text: "You identify patients currently enrolled in a disease management program, collect prospective outcomes going forward, and simultaneously pull historical data to examine pre-enrollment trends.", answer: "Bidirectional Cohort", explanation: "Combines retrospective baseline data with prospective follow-up." },
+            
+            // Observational - Case-Control
+            { id: 24, text: "You identify 200 patients who developed hospital-acquired C. diff and 400 matched patients who did not, then examine prior antibiotic exposure.", answer: "Case-Control", explanation: "Starting with outcome status and looking back at exposure history." },
+            { id: 25, text: "Researchers identify 150 physicians who were sued for malpractice and 300 who were not, then look back at documentation practices.", answer: "Case-Control", explanation: "Cases defined by outcome, then retrospective examination of potential risk factors." },
+            { id: 75, text: "You identify 100 surgical patients who developed surgical site infections and 200 matched patients who did not, then examine preoperative factors.", answer: "Case-Control", explanation: "Outcome-based selection with retrospective exposure assessment." },
+            { id: 76, text: "Researchers identify 75 hospitals that closed and 150 that remained open, then look back at financial and market characteristics.", answer: "Case-Control", explanation: "Hospital closure as the outcome, examining prior characteristics." },
+            { id: 77, text: "You identify 50 physicians who left a health system within two years and 100 who stayed, then examine compensation, workload, and leadership factors.", answer: "Case-Control", explanation: "Turnover as outcome, looking back at potential predictors." },
+            { id: 78, text: "A study identifies patients who experienced diagnostic errors and matched controls, then examines prior visit characteristics and provider factors.", answer: "Case-Control", explanation: "Diagnostic error cases compared to controls on prior factors." },
+            
+            // Observational - Nested Case-Control
+            { id: 26, text: "Within a cohort of 10,000 Medicare patients, you identify the 300 who developed acute kidney injury and sample 600 controls from the same cohort to study risk factors efficiently.", answer: "Nested Case-Control", explanation: "Case-control study conducted within a defined cohort for efficiency." },
+            { id: 79, text: "Within a cohort of 50,000 commercially insured patients, you identify the 500 who declared bankruptcy and sample 1,000 controls from the same cohort to study medical debt factors.", answer: "Nested Case-Control", explanation: "Case-control design nested within an insurance cohort." },
+            { id: 80, text: "From a registry of 20,000 joint replacement patients, you identify those who required revision surgery and sample controls to study surgical and patient factors efficiently.", answer: "Nested Case-Control", explanation: "Efficient case-control sampling from a surgical registry cohort." },
+            
+            // Observational - Case-Cohort
+            { id: 27, text: "From a cohort of 8,000 hospital employees, you select a random subcohort of 1,000 at baseline. When burnout events occur, you compare cases to the subcohort regardless of their outcome status.", answer: "Case-Cohort", explanation: "Random subcohort selected at baseline serves as comparison for all cases." },
+            { id: 81, text: "From a cohort of 15,000 patients starting a new medication, you select a random subcohort of 1,500. When adverse events occur over follow-up, cases are compared to the subcohort.", answer: "Case-Cohort", explanation: "Subcohort design for efficient study of rare adverse events." },
+            
+            // Observational - Cross-Sectional
+            { id: 28, text: "You survey 500 hospital administrators at one point in time about leadership style and organizational culture.", answer: "Cross-Sectional", explanation: "Single time point measurement of multiple variables." },
+            { id: 29, text: "Using one year of data, you examine the association between hospital nurse staffing ratios and patient fall rates across 300 hospitals.", answer: "Cross-Sectional", explanation: "Exposure and outcome measured at the same time point." },
+            { id: 30, text: "A national survey asks patients about both their insurance type and their satisfaction with care. You analyze whether satisfaction differs by coverage.", answer: "Cross-Sectional", explanation: "Simultaneous measurement of exposure and outcome in a survey." },
+            { id: 82, text: "You analyze one year of HCAHPS data to examine whether patient experience scores differ by hospital ownership type.", answer: "Cross-Sectional", explanation: "Single time period comparison across hospital characteristics." },
+            { id: 83, text: "A survey measures both nurse job satisfaction and perceived staffing adequacy at a single point in time across 100 hospitals.", answer: "Cross-Sectional", explanation: "Simultaneous measurement of workplace factors." },
+            { id: 84, text: "Using AHA Annual Survey data from 2023, you examine the association between hospital IT adoption and quality metrics.", answer: "Cross-Sectional", explanation: "Single year of data examining associations across hospitals." },
+            { id: 85, text: "You analyze MEPS data to examine whether access to a usual source of care is associated with preventive service utilization.", answer: "Cross-Sectional", explanation: "Survey data measuring access and utilization at the same time." },
+            { id: 86, text: "A national physician survey asks about burnout symptoms and EHR usability simultaneously.", answer: "Cross-Sectional", explanation: "Concurrent measurement of burnout and technology factors." },
+            { id: 87, text: "Using CMS data from one fiscal year, you examine whether hospital margin is associated with charity care provision.", answer: "Cross-Sectional", explanation: "Single year analysis of financial and service characteristics." },
+            { id: 102, text: "You survey patients about their smoking status and their current lung function.", answer: "Cross-Sectional", explanation: "Cannot establish temporal sequence when both are measured simultaneously." },
+            
+            // Observational - Ecological
+            { id: 31, text: "You correlate county-level uninsurance rates with county-level preventable hospitalization rates across 500 counties.", answer: "Ecological Study", explanation: "Aggregate-level analysis without individual-level data." },
+            { id: 32, text: "Researchers examine whether states with higher physician density have lower mortality rates using state-level aggregate data.", answer: "Ecological Study", explanation: "State-level variables correlated without individual data." },
+            { id: 88, text: "You examine whether hospital referral regions with more specialists have different spending patterns than those with fewer specialists.", answer: "Ecological Study", explanation: "Regional-level analysis of workforce and spending." },
+            { id: 89, text: "A study correlates state-level scope of practice regulations with nurse practitioner workforce density.", answer: "Ecological Study", explanation: "State-level policy correlated with state-level workforce measures." },
+            { id: 90, text: "Researchers examine whether countries with higher healthcare spending have better population health outcomes.", answer: "Ecological Study", explanation: "Country-level comparison of spending and outcomes." },
+            
+            // Observational - Case Series
+            { id: 33, text: "A hospital reports on 15 patients who experienced a rare adverse reaction to a new implant, describing patient characteristics and outcomes.", answer: "Case Series", explanation: "Description of cases without a comparison group." },
+            { id: 91, text: "A health system describes 20 patients who experienced unexpected adverse events after a new procedure was introduced.", answer: "Case Series", explanation: "Descriptive report of cases without controls." },
+            { id: 92, text: "A hospital reports on eight cases of a rare infection linked to contaminated equipment.", answer: "Case Series", explanation: "Description of outbreak cases without formal comparison." },
+            
+            // Secondary Research - Systematic Review
+            { id: 34, text: "You comprehensively search databases for all studies examining the effect of hospital nurse staffing on patient mortality, following PRISMA guidelines.", answer: "Systematic Review", explanation: "Comprehensive, protocol-driven synthesis of existing literature." },
+            { id: 93, text: "You systematically identify and synthesize all qualitative studies examining patient perspectives on telehealth visits.", answer: "Systematic Review", explanation: "Systematic synthesis of qualitative evidence." },
+            { id: 94, text: "Researchers compile all studies examining the relationship between hospital competition and quality, critically appraising each study's methods.", answer: "Systematic Review", explanation: "Comprehensive review with critical appraisal of included studies." },
+            
+            // Secondary Research - Meta-Analysis
+            { id: 35, text: "After completing a systematic review, you statistically pool effect sizes from 25 RCTs of care coordination interventions to estimate an overall effect.", answer: "Meta-Analysis", explanation: "Quantitative pooling of effect estimates from multiple studies." },
+            { id: 95, text: "After a systematic review of 40 observational studies on hospitalist staffing and outcomes, you pool adjusted odds ratios to estimate an overall association.", answer: "Meta-Analysis", explanation: "Statistical combination of effect sizes from observational studies." },
+            { id: 96, text: "You quantitatively synthesize 18 RCTs of medication adherence interventions in heart failure patients.", answer: "Meta-Analysis", explanation: "Pooling trial results to estimate combined effect." },
+            
+            // Secondary Research - Scoping Review
+            { id: 36, text: "You map the existing literature on artificial intelligence applications in hospital operations without restricting to specific outcomes or synthesizing effect sizes.", answer: "Scoping Review", explanation: "Broad mapping of literature without quantitative synthesis." },
+            { id: 97, text: "You map the literature on social determinants of health screening in primary care settings to identify gaps and research priorities.", answer: "Scoping Review", explanation: "Literature mapping to identify gaps rather than synthesize effects." },
+            { id: 98, text: "Researchers survey all published frameworks for measuring hospital financial distress without quantitative synthesis.", answer: "Scoping Review", explanation: "Mapping frameworks and approaches without pooling results." }
+        ];
+
+        const designOptions = [
+            "Randomized Controlled Trial",
+            "Cluster Randomized Trial",
+            "Crossover Trial",
+            "Factorial Design",
+            "Stepped-Wedge Trial",
+            "Difference-in-Differences",
+            "Interrupted Time Series",
+            "Regression Discontinuity",
+            "Pre-Post with Comparison Group",
+            "Natural Experiment",
+            "Prospective Cohort",
+            "Retrospective Cohort",
+            "Bidirectional Cohort",
+            "Case-Control",
+            "Nested Case-Control",
+            "Case-Cohort",
+            "Cross-Sectional",
+            "Ecological Study",
+            "Case Series",
+            "Systematic Review",
+            "Meta-Analysis",
+            "Scoping Review"
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let streak = 0;
+        let bestStreak = 0;
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let shuffledScenarios = [];
+        let answers = [];
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function getOptionsForQuestion(correctAnswer) {
+            let options = [correctAnswer];
+            let available = designOptions.filter(d => d !== correctAnswer);
+            available = shuffleArray(available);
+            options = options.concat(available.slice(0, 5));
+            return shuffleArray(options);
+        }
+
+        function startGame() {
+            shuffledScenarios = shuffleArray(scenarios);
+            currentQuestion = 0;
+            score = 0;
+            streak = 0;
+            bestStreak = 0;
+            correctCount = 0;
+            incorrectCount = 0;
+            answers = [];
+            
+            updateScoreDisplay();
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('results-screen').classList.remove('active');
+            document.getElementById('review-container').classList.remove('active');
+            document.getElementById('question-container').classList.add('active');
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const scenario = shuffledScenarios[currentQuestion];
+            const options = getOptionsForQuestion(scenario.answer);
+            
+            document.getElementById('question-number').textContent = `Question ${currentQuestion + 1} of ${shuffledScenarios.length}`;
+            document.getElementById('scenario-text').textContent = scenario.text;
+            document.getElementById('progress-fill').style.width = `${((currentQuestion) / shuffledScenarios.length) * 100}%`;
+            document.getElementById('question-count').textContent = `${currentQuestion + 1}/${shuffledScenarios.length}`;
+            
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+            
+            options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.addEventListener('click', () => selectAnswer(option, scenario.answer, scenario.explanation));
+                optionsGrid.appendChild(btn);
+            });
+            
+            document.getElementById('feedback-box').classList.remove('show', 'correct', 'incorrect');
+            document.getElementById('next-btn').style.display = 'none';
+        }
+
+        function selectAnswer(selected, correct, explanation) {
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent === correct) {
+                    btn.classList.add('reveal-correct');
+                }
+                if (btn.textContent === selected && selected !== correct) {
+                    btn.classList.add('incorrect');
+                }
+                if (btn.textContent === selected && selected === correct) {
+                    btn.classList.add('correct');
+                }
+            });
+            
+            const isCorrect = selected === correct;
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackText = document.getElementById('feedback-text');
+            
+            if (isCorrect) {
+                streak++;
+                if (streak > bestStreak) bestStreak = streak;
+                const points = 10 + (streak - 1) * 2;
+                score += points;
+                correctCount++;
+                
+                feedbackBox.classList.add('correct');
+                feedbackTitle.innerHTML = `✓ Correct! +${points} points`;
+                feedbackText.textContent = explanation;
+            } else {
+                streak = 0;
+                incorrectCount++;
+                
+                feedbackBox.classList.add('incorrect');
+                feedbackTitle.innerHTML = `✗ Incorrect`;
+                feedbackText.textContent = `The correct answer is ${correct}. ${explanation}`;
+            }
+            
+            answers.push({
+                scenario: shuffledScenarios[currentQuestion].text,
+                correct: correct,
+                selected: selected,
+                isCorrect: isCorrect,
+                explanation: explanation
+            });
+            
+            feedbackBox.classList.add('show');
+            document.getElementById('next-btn').style.display = 'inline-block';
+            updateScoreDisplay();
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion >= shuffledScenarios.length) {
+                showResults();
+            } else {
+                showQuestion();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('question-container').classList.remove('active');
+            document.getElementById('results-screen').classList.add('active');
+            
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('incorrect-count').textContent = incorrectCount;
+            document.getElementById('best-streak').textContent = bestStreak;
+            document.getElementById('accuracy').textContent = `${Math.round((correctCount / shuffledScenarios.length) * 100)}%`;
+        }
+
+        function showReview() {
+            document.getElementById('results-screen').classList.remove('active');
+            document.getElementById('review-container').classList.add('active');
+            
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+            
+            answers.forEach((answer, index) => {
+                const item = document.createElement('div');
+                item.className = `review-item ${answer.isCorrect ? 'was-correct' : 'was-incorrect'}`;
+                
+                item.innerHTML = `
+                    <p class="review-scenario">${index + 1}. ${answer.scenario}</p>
+                    <p class="review-answer">
+                        <strong>Correct: ${answer.correct}</strong>
+                        ${!answer.isCorrect ? `<br><span class="review-your-answer">Your answer: ${answer.selected}</span>` : ''}
+                    </p>
+                `;
+                
+                reviewList.appendChild(item);
+            });
+        }
+
+        function backToResults() {
+            document.getElementById('review-container').classList.remove('active');
+            document.getElementById('results-screen').classList.add('active');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('streak').textContent = streak;
+        }
+
+        // Mobile sidebar toggle
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('mobile-show');
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('mobile-show');
+        }
+
+        // Event listeners
+        document.getElementById('start-btn').addEventListener('click', startGame);
+        document.getElementById('next-btn').addEventListener('click', nextQuestion);
+        document.getElementById('restart-btn').addEventListener('click', startGame);
+        document.getElementById('review-btn').addEventListener('click', showReview);
+        document.getElementById('back-btn').addEventListener('click', backToResults);
+        document.getElementById('toggle-sidebar').addEventListener('click', toggleSidebar);
+        document.getElementById('sidebar-close').addEventListener('click', closeSidebar);
+    </script>
+</body>
+</html>

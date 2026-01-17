@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Design Reference Guide | Health Services Administration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FAF8F5;
+            --warm-white: #FFFEFA;
+            --ink: #1a1a1a;
+            --ink-light: #4a4a4a;
+            --ink-faded: #8a8a8a;
+            --accent: #2D5A4A;
+            --accent-light: #3D7A6A;
+            --accent-pale: #E8F0ED;
+            --experimental: #4A5A8A;
+            --experimental-pale: #EAECF3;
+            --quasi: #7A5A4A;
+            --quasi-pale: #F3EDEA;
+            --observational: #5A7A6A;
+            --observational-pale: #EDF3F0;
+            --secondary: #6A5A7A;
+            --secondary-pale: #F0EDF3;
+            --border: #E5E2DD;
+            --shadow: rgba(26, 26, 26, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: var(--warm-white);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .header-subtitle {
+            font-size: 0.85rem;
+            color: var(--ink-faded);
+            margin-top: 0.25rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .game-link {
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1.25rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .game-link:hover {
+            background: var(--accent-light);
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            background: var(--warm-white);
+            border-right: 1px solid var(--border);
+            padding: 1.5rem 0;
+            overflow-y: auto;
+            max-height: calc(100vh - 80px);
+            position: sticky;
+            top: 80px;
+        }
+
+        .nav-category {
+            margin-bottom: 1rem;
+        }
+
+        .nav-category-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-faded);
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 0.5rem 1.5rem;
+            color: var(--ink-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            border-left: 3px solid transparent;
+            transition: all 0.15s;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: var(--accent-pale);
+            color: var(--accent);
+        }
+
+        .nav-item.active {
+            background: var(--accent-pale);
+            color: var(--accent);
+            border-left-color: var(--accent);
+            font-weight: 500;
+        }
+
+        .nav-item.experimental.active,
+        .nav-item.experimental:hover {
+            background: var(--experimental-pale);
+            color: var(--experimental);
+            border-left-color: var(--experimental);
+        }
+
+        .nav-item.quasi.active,
+        .nav-item.quasi:hover {
+            background: var(--quasi-pale);
+            color: var(--quasi);
+            border-left-color: var(--quasi);
+        }
+
+        .nav-item.observational.active,
+        .nav-item.observational:hover {
+            background: var(--observational-pale);
+            color: var(--observational);
+            border-left-color: var(--observational);
+        }
+
+        .nav-item.secondary.active,
+        .nav-item.secondary:hover {
+            background: var(--secondary-pale);
+            color: var(--secondary);
+            border-left-color: var(--secondary);
+        }
+
+        .nav-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 1rem 1.5rem;
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 2.5rem 3rem;
+            max-width: 900px;
+        }
+
+        /* Design Card */
+        .design-card {
+            display: none;
+        }
+
+        .design-card.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .design-header {
+            margin-bottom: 2rem;
+        }
+
+        .design-category-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .design-category-tag.experimental {
+            background: var(--experimental-pale);
+            color: var(--experimental);
+        }
+
+        .design-category-tag.quasi {
+            background: var(--quasi-pale);
+            color: var(--quasi);
+        }
+
+        .design-category-tag.observational {
+            background: var(--observational-pale);
+            color: var(--observational);
+        }
+
+        .design-category-tag.secondary {
+            background: var(--secondary-pale);
+            color: var(--secondary);
+        }
+
+        .design-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 0.75rem;
+        }
+
+        .design-definition {
+            font-size: 1.1rem;
+            color: var(--ink-light);
+            line-height: 1.7;
+        }
+
+        /* Decision Path */
+        .decision-path {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .decision-path-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-faded);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .decision-steps {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .decision-step {
+            font-size: 0.85rem;
+            padding: 0.35rem 0.75rem;
+            background: var(--accent-pale);
+            color: var(--accent);
+            border-radius: 4px;
+        }
+
+        .decision-arrow {
+            color: var(--ink-faded);
+            font-size: 0.85rem;
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-content {
+            color: var(--ink-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .section-content p {
+            margin-bottom: 0.75rem;
+        }
+
+        .section-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Characteristics List */
+        .characteristics-list {
+            list-style: none;
+        }
+
+        .characteristics-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--ink-light);
+            font-size: 0.95rem;
+        }
+
+        .characteristics-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.85rem;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Strengths and Limitations */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .strength-box, .limitation-box {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+        }
+
+        .strength-box {
+            border-left: 4px solid var(--accent);
+        }
+
+        .limitation-box {
+            border-left: 4px solid var(--ink-faded);
+        }
+
+        .box-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .strength-box .box-title {
+            color: var(--accent);
+        }
+
+        .limitation-box .box-title {
+            color: var(--ink-faded);
+        }
+
+        .box-list {
+            list-style: none;
+            font-size: 0.9rem;
+            color: var(--ink-light);
+        }
+
+        .box-list li {
+            padding: 0.35rem 0;
+        }
+
+        /* Examples */
+        .example-card {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .example-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .example-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-faded);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .example-text {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.05rem;
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        /* Common Confusion */
+        .confusion-box {
+            background: #FEF9E7;
+            border: 1px solid #F4D03F;
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .confusion-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            color: #9A7B0A;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .confusion-content {
+            font-size: 0.9rem;
+            color: #7D6608;
+            line-height: 1.6;
+        }
+
+        .confusion-content strong {
+            color: #5D4E06;
+        }
+
+        /* Overview Page */
+        .overview-section {
+            margin-bottom: 3rem;
+        }
+
+        .overview-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 1rem;
+        }
+
+        .overview-text {
+            color: var(--ink-light);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .category-card {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card.experimental {
+            border-left: 4px solid var(--experimental);
+        }
+
+        .category-card.quasi {
+            border-left: 4px solid var(--quasi);
+        }
+
+        .category-card.observational {
+            border-left: 4px solid var(--observational);
+        }
+
+        .category-card.secondary {
+            border-left: 4px solid var(--secondary);
+        }
+
+        .category-card-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card.experimental .category-card-title { color: var(--experimental); }
+        .category-card.quasi .category-card-title { color: var(--quasi); }
+        .category-card.observational .category-card-title { color: var(--observational); }
+        .category-card.secondary .category-card-title { color: var(--secondary); }
+
+        .category-card-text {
+            font-size: 0.95rem;
+            color: var(--ink-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .category-designs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .category-design-tag {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.6rem;
+            background: var(--cream);
+            border-radius: 4px;
+            color: var(--ink-light);
+        }
+
+        /* Decision Tree Visual */
+        .tree-visual {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .tree-visual-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .tree-node {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .tree-question-box {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .tree-branches {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .tree-branch {
+            text-align: center;
+        }
+
+        .tree-branch-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .tree-branch-box {
+            padding: 1rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+
+        .tree-branch.experimental .tree-branch-label { color: var(--experimental); }
+        .tree-branch.experimental .tree-branch-box { background: var(--experimental-pale); color: var(--experimental); }
+
+        .tree-branch.quasi .tree-branch-label { color: var(--quasi); }
+        .tree-branch.quasi .tree-branch-box { background: var(--quasi-pale); color: var(--quasi); }
+
+        .tree-branch.observational .tree-branch-label { color: var(--observational); }
+        .tree-branch.observational .tree-branch-box { background: var(--observational-pale); color: var(--observational); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 280px;
+                height: 100vh;
+                z-index: 1000;
+                box-shadow: 4px 0 20px var(--shadow);
+            }
+
+            .sidebar.mobile-show {
+                display: block;
+            }
+            
+            .content-area {
+                padding: 1.5rem;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .tree-branches {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        .mobile-nav-btn {
+            display: none;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .mobile-nav-btn {
+                display: inline-block;
+            }
+        }
+
+        .sidebar-close {
+            display: none;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--ink-faded);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-close {
+                display: block;
+            }
+
+            .sidebar {
+                position: fixed;
+            }
+        }
+
+        /* Citations */
+        .citation-note {
+            font-size: 0.8rem;
+            color: var(--ink-faded);
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        .sources-section {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .sources-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--ink);
+        }
+
+        .source-item {
+            font-size: 0.9rem;
+            color: var(--ink-light);
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            text-indent: -1.5rem;
+            line-height: 1.5;
+        }
+
+        .source-item:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div>
+            <h1>Study Design Reference Guide</h1>
+            <p class="header-subtitle">Health Services Administration</p>
+        </div>
+        <div class="header-actions">
+            <a href="study_design_game.html" class="game-link">Practice with Game →</a>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <button class="sidebar-close" id="sidebar-close">&times;</button>
+            
+            <div class="nav-category">
+                <div class="nav-category-title">Overview</div>
+                <a class="nav-item active" data-target="overview">Decision Framework</a>
+            </div>
+
+            <div class="nav-divider"></div>
+            
+            <div class="nav-category">
+                <div class="nav-category-title">Experimental</div>
+                <a class="nav-item experimental" data-target="rct">Randomized Controlled Trial</a>
+                <a class="nav-item experimental" data-target="cluster-rct">Cluster Randomized Trial</a>
+                <a class="nav-item experimental" data-target="crossover">Crossover Trial</a>
+                <a class="nav-item experimental" data-target="factorial">Factorial Design</a>
+                <a class="nav-item experimental" data-target="stepped-wedge">Stepped-Wedge Trial</a>
+            </div>
+
+            <div class="nav-divider"></div>
+            
+            <div class="nav-category">
+                <div class="nav-category-title">Quasi-Experimental</div>
+                <a class="nav-item quasi" data-target="did">Difference-in-Differences</a>
+                <a class="nav-item quasi" data-target="its">Interrupted Time Series</a>
+                <a class="nav-item quasi" data-target="rdd">Regression Discontinuity</a>
+                <a class="nav-item quasi" data-target="prepost">Pre-Post with Comparison</a>
+                <a class="nav-item quasi" data-target="natural">Natural Experiment</a>
+            </div>
+
+            <div class="nav-divider"></div>
+            
+            <div class="nav-category">
+                <div class="nav-category-title">Observational</div>
+                <a class="nav-item observational" data-target="prospective-cohort">Prospective Cohort</a>
+                <a class="nav-item observational" data-target="retrospective-cohort">Retrospective Cohort</a>
+                <a class="nav-item observational" data-target="case-control">Case-Control</a>
+                <a class="nav-item observational" data-target="nested-case-control">Nested Case-Control</a>
+                <a class="nav-item observational" data-target="case-cohort">Case-Cohort</a>
+                <a class="nav-item observational" data-target="cross-sectional">Cross-Sectional</a>
+                <a class="nav-item observational" data-target="ecological">Ecological Study</a>
+                <a class="nav-item observational" data-target="case-series">Case Series</a>
+            </div>
+
+            <div class="nav-divider"></div>
+            
+            <div class="nav-category">
+                <div class="nav-category-title">Secondary Research</div>
+                <a class="nav-item secondary" data-target="systematic-review">Systematic Review</a>
+                <a class="nav-item secondary" data-target="meta-analysis">Meta-Analysis</a>
+                <a class="nav-item secondary" data-target="scoping-review">Scoping Review</a>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <button class="mobile-nav-btn" id="mobile-nav-btn">☰ Browse Designs</button>
+
+            <!-- Overview -->
+            <div class="design-card active" id="overview">
+                <div class="overview-section">
+                    <h2 class="overview-title">Choosing a Study Design</h2>
+                    <p class="overview-text">The first question in selecting a study design is whether you can randomize the exposure or intervention assignment. This single question divides all primary research into experimental (you can randomize) and non-experimental categories.</p>
+                    <p class="overview-text">If you cannot randomize but an intervention or policy exists, quasi-experimental designs help estimate causal effects. If no intervention exists and you are observing associations, observational designs apply.</p>
+                </div>
+
+                <div class="tree-visual">
+                    <div class="tree-visual-title">The First Decision</div>
+                    <div class="tree-node">
+                        <div class="tree-question-box">Can you randomize exposure/intervention assignment?</div>
+                    </div>
+                    <div class="tree-branches">
+                        <div class="tree-branch experimental">
+                            <div class="tree-branch-label">YES</div>
+                            <div class="tree-branch-box">
+                                <strong>Experimental Designs</strong><br>
+                                RCT, Cluster RCT, Crossover, Factorial, Stepped-Wedge
+                            </div>
+                        </div>
+                        <div class="tree-branch quasi">
+                            <div class="tree-branch-label">NO, but intervention exists</div>
+                            <div class="tree-branch-box">
+                                <strong>Quasi-Experimental</strong><br>
+                                DiD, ITS, RDD, Pre-Post, Natural Experiment
+                            </div>
+                        </div>
+                        <div class="tree-branch observational">
+                            <div class="tree-branch-label">NO intervention</div>
+                            <div class="tree-branch-box">
+                                <strong>Observational</strong><br>
+                                Cohort, Case-Control, Cross-Sectional, Ecological
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-section">
+                    <h2 class="overview-title">Design Categories</h2>
+                    
+                    <div class="category-card experimental">
+                        <h3 class="category-card-title">Experimental Designs</h3>
+                        <p class="category-card-text">The researcher controls exposure assignment through randomization. This provides the strongest evidence for causal inference because randomization balances both observed and unobserved confounders between groups.</p>
+                        <div class="category-designs">
+                            <span class="category-design-tag">Randomized Controlled Trial</span>
+                            <span class="category-design-tag">Cluster Randomized Trial</span>
+                            <span class="category-design-tag">Crossover Trial</span>
+                            <span class="category-design-tag">Factorial Design</span>
+                            <span class="category-design-tag">Stepped-Wedge Trial</span>
+                        </div>
+                    </div>
+
+                    <div class="category-card quasi">
+                        <h3 class="category-card-title">Quasi-Experimental Designs</h3>
+                        <p class="category-card-text">An intervention or policy exists, but the researcher cannot randomize who receives it. These designs use statistical methods and careful comparison groups to approximate what randomization would achieve. Common in health policy research where randomization is infeasible or unethical.</p>
+                        <div class="category-designs">
+                            <span class="category-design-tag">Difference-in-Differences</span>
+                            <span class="category-design-tag">Interrupted Time Series</span>
+                            <span class="category-design-tag">Regression Discontinuity</span>
+                            <span class="category-design-tag">Pre-Post with Comparison</span>
+                            <span class="category-design-tag">Natural Experiment</span>
+                        </div>
+                    </div>
+
+                    <div class="category-card observational">
+                        <h3 class="category-card-title">Observational Designs</h3>
+                        <p class="category-card-text">No intervention is manipulated. The researcher observes exposures and outcomes as they naturally occur. These designs can identify associations but face challenges establishing causation due to confounding and selection bias.</p>
+                        <div class="category-designs">
+                            <span class="category-design-tag">Prospective Cohort</span>
+                            <span class="category-design-tag">Retrospective Cohort</span>
+                            <span class="category-design-tag">Case-Control</span>
+                            <span class="category-design-tag">Nested Case-Control</span>
+                            <span class="category-design-tag">Case-Cohort</span>
+                            <span class="category-design-tag">Cross-Sectional</span>
+                            <span class="category-design-tag">Ecological</span>
+                            <span class="category-design-tag">Case Series</span>
+                        </div>
+                    </div>
+
+                    <div class="category-card secondary">
+                        <h3 class="category-card-title">Secondary Research</h3>
+                        <p class="category-card-text">These designs synthesize existing primary studies rather than collecting new data. They aggregate evidence across multiple studies to draw broader conclusions or map the state of knowledge in a field.</p>
+                        <div class="category-designs">
+                            <span class="category-design-tag">Systematic Review</span>
+                            <span class="category-design-tag">Meta-Analysis</span>
+                            <span class="category-design-tag">Scoping Review</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="confusion-box">
+                    <div class="confusion-title">⚠ Key Distinctions to Master</div>
+                    <div class="confusion-content">
+                        <p><strong>Retrospective Cohort vs. Case-Control:</strong> Both look backward in time. The difference is the starting point. Cohort studies start with exposure status and follow to outcome. Case-control studies start with outcome status and look back at exposure.</p>
+                        <p style="margin-top: 0.75rem;"><strong>Cross-Sectional vs. Retrospective Cohort:</strong> Using secondary data does not make a study cross-sectional. If you track patients over time (even using historical records), it is a cohort study. Cross-sectional means exposure and outcome are measured at the same point.</p>
+                        <p style="margin-top: 0.75rem;"><strong>Difference-in-Differences vs. Pre-Post with Comparison:</strong> DiD explicitly models parallel trends and uses the comparison group to control for time-varying confounders. Pre-post with comparison is a weaker version without formal trend assumptions.</p>
+                    </div>
+                </div>
+
+                <div class="sources-section">
+                    <h3 class="sources-title">Sources</h3>
+                    <p class="source-item">Celentano DD, Szklo M. <em>Gordis Epidemiology</em>. 6th ed. Elsevier; 2019.</p>
+                    <p class="source-item">Higgins JPT, Thomas J, Chandler J, Cumpston M, Li T, Page MJ, Welch VA, eds. <em>Cochrane Handbook for Systematic Reviews of Interventions</em>. 2nd ed. Wiley; 2019.</p>
+                    <p class="source-item">Lash TL, VanderWeele TJ, Haneuse S, Rothman KJ. <em>Modern Epidemiology</em>. 4th ed. Wolters Kluwer; 2021.</p>
+                    <p class="source-item">Shadish WR, Cook TD, Campbell DT. <em>Experimental and Quasi-Experimental Designs for Generalized Causal Inference</em>. 2nd ed. Houghton Mifflin; 2002.</p>
+                    <p class="source-item">Shi L. <em>Health Services Research Methods</em>. 3rd ed. Cengage Learning; 2019.</p>
+                </div>
+            </div>
+
+            <!-- RCT -->
+            <div class="design-card" id="rct">
+                <div class="design-header">
+                    <span class="design-category-tag experimental">Experimental</span>
+                    <h1 class="design-title">Randomized Controlled Trial</h1>
+                    <p class="design-definition">Individual participants are randomly assigned to receive an intervention or a control condition, and outcomes are compared between groups.</p>
+                    <p class="citation-note">Source: Lash et al., Modern Epidemiology (2021); Celentano & Szklo, Gordis Epidemiology (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Can randomize? YES</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Unit = Individual</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Single intervention</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">RCT</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Random assignment of individuals to treatment or control</li>
+                        <li>Prospective follow-up from randomization to outcome</li>
+                        <li>Control group receives placebo, usual care, or alternative treatment</li>
+                        <li>Blinding of participants and/or assessors when possible</li>
+                        <li>Intent-to-treat analysis as primary approach</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use an RCT when you need the strongest evidence for a causal effect of an intervention on individual-level outcomes. Appropriate when randomization is ethical, feasible, and the intervention can be delivered at the individual level without contamination between groups.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Strongest design for causal inference</li>
+                                <li>Balances known and unknown confounders</li>
+                                <li>Clear temporal sequence</li>
+                                <li>Minimizes selection bias</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Expensive and time-consuming</li>
+                                <li>May not be ethical or feasible</li>
+                                <li>Volunteer bias affects generalizability</li>
+                                <li>Attrition can threaten validity</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">A hospital randomly assigns 500 diabetic patients to either a nurse-led care coordination program or usual care to measure HbA1c reduction at 6 months.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">Researchers randomly assign 400 emergency department patients to receive discharge instructions via video or written handout, measuring comprehension scores.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 3</div>
+                        <p class="example-text">A health system randomly assigns 1,200 patients with heart failure to receive either home telemonitoring or standard outpatient follow-up, measuring 30-day readmission rates.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cluster RCT -->
+            <div class="design-card" id="cluster-rct">
+                <div class="design-header">
+                    <span class="design-category-tag experimental">Experimental</span>
+                    <h1 class="design-title">Cluster Randomized Trial</h1>
+                    <p class="design-definition">Groups (clusters) such as hospitals, clinics, or communities are randomly assigned to intervention or control conditions rather than individuals.</p>
+                    <p class="citation-note">Source: Lash et al., Modern Epidemiology (2021); Shi, Health Services Research Methods (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Can randomize? YES</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Unit = Group/Cluster</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Cluster RCT</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Randomization occurs at the group level (hospital, clinic, unit)</li>
+                        <li>All individuals within a cluster receive the same condition</li>
+                        <li>Outcomes may be measured at individual or cluster level</li>
+                        <li>Requires accounting for intracluster correlation in analysis</li>
+                        <li>Needs more participants than individual RCT for same power</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when the intervention is delivered at the group level (e.g., training staff, changing clinic protocols), when individual randomization would cause contamination between groups, or when it is logistically impractical to randomize individuals.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Prevents contamination between arms</li>
+                                <li>Mirrors real-world implementation</li>
+                                <li>Administratively simpler</li>
+                                <li>Tests system-level interventions</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Requires more participants</li>
+                                <li>Complex statistical analysis</li>
+                                <li>Cluster-level confounding possible</li>
+                                <li>Fewer randomization units</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">Twenty nursing homes are randomly assigned to a fall prevention bundle or control condition. Researchers measure fall rates per facility.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">Forty physician practices are randomized to receive an EHR-based prescribing alert system or not, measuring opioid prescription rates at the practice level.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 3</div>
+                        <p class="example-text">Sixteen hospital units are randomized to implement hourly nurse rounding or continue usual practice. Patient call light usage is measured at the unit level.</p>
+                    </div>
+                </div>
+
+                <div class="confusion-box">
+                    <div class="confusion-title">⚠ Common Confusion</div>
+                    <div class="confusion-content">
+                        <p><strong>Cluster RCT vs. Individual RCT:</strong> The key distinction is the unit of randomization. If you randomize clinics and measure patient outcomes, it is a cluster RCT even though the outcome is at the patient level. If you randomize patients within a clinic, it is an individual RCT.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crossover -->
+            <div class="design-card" id="crossover">
+                <div class="design-header">
+                    <span class="design-category-tag experimental">Experimental</span>
+                    <h1 class="design-title">Crossover Trial</h1>
+                    <p class="design-definition">Participants receive both the intervention and control conditions in sequence, separated by a washout period, serving as their own controls.</p>
+                    <p class="citation-note">Source: Lash et al., Modern Epidemiology (2021); Celentano & Szklo, Gordis Epidemiology (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Can randomize? YES</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Same subjects, both conditions</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Crossover</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Each participant receives both treatments in sequence</li>
+                        <li>Order of treatments is randomized</li>
+                        <li>Washout period between treatments to eliminate carryover</li>
+                        <li>Within-subject comparison eliminates between-subject variability</li>
+                        <li>Best for chronic, stable conditions with reversible treatments</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when the condition is stable over time, the treatment effect is reversible, and you want to increase statistical power with fewer participants. Not appropriate for conditions that change over time or treatments with lasting effects.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Eliminates between-subject variability</li>
+                                <li>Requires fewer participants</li>
+                                <li>Each subject serves as own control</li>
+                                <li>Increases statistical power</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Carryover effects may bias results</li>
+                                <li>Not suitable for curative treatments</li>
+                                <li>Longer study duration</li>
+                                <li>Period effects possible</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">Twelve patients with chronic pain receive Treatment A for 8 weeks, a washout period, then Treatment B for 8 weeks. Pain scores are compared within patients.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">A hospital tests two shift scheduling models. Unit A uses Model 1 for 3 months then Model 2. Unit B does the reverse. Nurse burnout is measured.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 3</div>
+                        <p class="example-text">Eight pharmacists alternate between using a clinical decision support tool and not using it across two-week periods. Medication error rates are compared within pharmacists.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Factorial -->
+            <div class="design-card" id="factorial">
+                <div class="design-header">
+                    <span class="design-category-tag experimental">Experimental</span>
+                    <h1 class="design-title">Factorial Design</h1>
+                    <p class="design-definition">Two or more interventions are tested simultaneously by randomizing participants to all possible combinations of the interventions.</p>
+                    <p class="citation-note">Source: Lash et al., Modern Epidemiology (2021); Shadish et al., Experimental and Quasi-Experimental Designs (2002)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Can randomize? YES</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Testing 2+ interventions</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Want to test interactions</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Factorial</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Tests multiple interventions in a single trial</li>
+                        <li>Participants assigned to all combinations (e.g., 2x2 = 4 groups)</li>
+                        <li>Can assess main effects and interaction effects</li>
+                        <li>Efficient use of sample size for testing multiple hypotheses</li>
+                        <li>Assumes no interaction for main effect estimates (or explicitly tests it)</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when you want to test multiple interventions efficiently, assess whether interventions interact, or when resources are limited and running separate trials is infeasible. Works best when interactions are expected to be minimal or are of scientific interest.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Tests multiple interventions efficiently</li>
+                                <li>Detects interaction effects</li>
+                                <li>Cost-effective</li>
+                                <li>Answers multiple questions</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Complex to analyze and interpret</li>
+                                <li>Requires larger sample if interactions expected</li>
+                                <li>Multiple comparisons issues</li>
+                                <li>Adherence challenges with combinations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">Researchers test two interventions simultaneously: (1) patient education vs. none and (2) text reminders vs. none. Patients are assigned to one of four groups to measure appointment adherence.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stepped-Wedge -->
+            <div class="design-card" id="stepped-wedge">
+                <div class="design-header">
+                    <span class="design-category-tag experimental">Experimental</span>
+                    <h1 class="design-title">Stepped-Wedge Trial</h1>
+                    <p class="design-definition">All clusters receive the intervention eventually, but the timing of implementation is randomized so that clusters cross over from control to intervention at different time points.</p>
+                    <p class="citation-note">Source: Lash et al., Modern Epidemiology (2021); Shi, Health Services Research Methods (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Can randomize? YES</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">All will receive intervention</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Staggered rollout</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Stepped-Wedge</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>All clusters start as controls and sequentially cross to intervention</li>
+                        <li>Timing of crossover is randomized</li>
+                        <li>By study end, all clusters have received the intervention</li>
+                        <li>Continuous outcome measurement throughout</li>
+                        <li>Each cluster contributes data in both control and intervention periods</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when it is unethical or impractical to withhold a presumed beneficial intervention from some clusters permanently, when logistical constraints require phased implementation, or when there is interest in how the effect changes as implementation matures.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>All sites eventually get intervention</li>
+                                <li>Ethical when intervention expected beneficial</li>
+                                <li>Practical for phased rollout</li>
+                                <li>Controls for secular trends</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Long study duration</li>
+                                <li>Complex analysis</li>
+                                <li>Time-varying confounding possible</li>
+                                <li>Cannot be blinded</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">Ten hospitals will implement a sepsis bundle, but rollout is staggered. Every 3 months, two more hospitals begin implementation until all are using it. Mortality is tracked throughout.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">Six emergency departments will adopt a new triage algorithm. Implementation is staggered monthly. Patient wait times and outcomes are tracked continuously across all sites.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 3</div>
+                        <p class="example-text">Twelve rural clinics sequentially implement telemedicine consultations over 18 months. Specialist referral completion rates are measured throughout.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Difference-in-Differences -->
+            <div class="design-card" id="did">
+                <div class="design-header">
+                    <span class="design-category-tag quasi">Quasi-Experimental</span>
+                    <h1 class="design-title">Difference-in-Differences</h1>
+                    <p class="design-definition">Compares the change in outcomes over time between a group affected by an intervention and a comparison group not affected, under the assumption that both groups would have followed parallel trends without the intervention.</p>
+                    <p class="citation-note">Source: Shadish et al., Experimental and Quasi-Experimental Designs (2002); Shi, Health Services Research Methods (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Cannot randomize</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Intervention exists</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Have comparison group</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Pre/post data both groups</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">DiD</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Requires data before and after intervention for both groups</li>
+                        <li>Treatment effect = (Post-Pre for treated) - (Post-Pre for control)</li>
+                        <li>Relies on parallel trends assumption</li>
+                        <li>Controls for time-invariant confounders</li>
+                        <li>Controls for common time trends affecting both groups</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when a policy or intervention affects some units but not others, and you have outcome data before and after for both groups. The comparison group must be similar enough that parallel trends are plausible. Ideal for evaluating policy changes, market events, or organizational decisions.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Controls for fixed group differences</li>
+                                <li>Controls for common time trends</li>
+                                <li>Uses observational data</li>
+                                <li>Widely applicable to policy evaluation</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Parallel trends assumption untestable</li>
+                                <li>Sensitive to comparison group choice</li>
+                                <li>Does not control for time-varying confounders</li>
+                                <li>Requires sufficient pre-period data</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">A state expanded Medicaid in 2014. You compare hospital uncompensated care trends in that state versus neighboring non-expansion states before and after 2014.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">California mandated nurse staffing ratios in 2004. You compare patient outcomes in California hospitals to Texas hospitals before and after implementation.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 3</div>
+                        <p class="example-text">Three hospitals merged into a single system. You compare quality metrics to non-merging hospitals in the same market before and after consolidation.</p>
+                    </div>
+                </div>
+
+                <div class="confusion-box">
+                    <div class="confusion-title">⚠ Common Confusion</div>
+                    <div class="confusion-content">
+                        <p><strong>DiD vs. Pre-Post with Comparison:</strong> DiD formally models the parallel trends assumption and estimates the treatment effect as the difference of differences. Pre-post with comparison is a looser design that compares changes without the same statistical framework. If you are using interaction terms in regression (group × time), you are doing DiD.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interrupted Time Series -->
+            <div class="design-card" id="its">
+                <div class="design-header">
+                    <span class="design-category-tag quasi">Quasi-Experimental</span>
+                    <h1 class="design-title">Interrupted Time Series</h1>
+                    <p class="design-definition">Analyzes a long series of observations before and after an intervention to detect whether the intervention changed the level or trend of the outcome.</p>
+                    <p class="citation-note">Source: Shadish et al., Experimental and Quasi-Experimental Designs (2002); Shi, Health Services Research Methods (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Cannot randomize</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Intervention exists</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Many time points</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Known intervention date</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">ITS</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Requires many observations before and after intervention (typically 8+ each)</li>
+                        <li>Clear, known intervention time point</li>
+                        <li>Tests for immediate level change and/or change in slope</li>
+                        <li>Can be strengthened with a comparison series</li>
+                        <li>Must account for autocorrelation in time series data</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when you have frequent, repeated outcome measurements over time and a clearly defined intervention point. Stronger when a comparison group or series is available. Common for evaluating policy changes, quality improvement initiatives, and system implementations.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Controls for pre-existing trends</li>
+                                <li>Can detect immediate and gradual effects</li>
+                                <li>Works without comparison group</li>
+                                <li>Uses routinely collected data</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Requires many time points</li>
+                                <li>Cannot rule out co-occurring events</li>
+                                <li>Assumes linear trends</li>
+                                <li>Autocorrelation complicates analysis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">You have 60 months of monthly emergency department visit data. A new fast-track unit opened in month 30. You assess whether wait times changed after implementation.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">A state implemented a prescription drug monitoring program. Using 72 months of opioid dispensing data, you assess whether the policy altered prescribing patterns.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 3</div>
+                        <p class="example-text">Medicare changed reimbursement for joint replacements in April 2016. You analyze monthly cost data from 2013-2019 to detect a level or slope change.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Regression Discontinuity -->
+            <div class="design-card" id="rdd">
+                <div class="design-header">
+                    <span class="design-category-tag quasi">Quasi-Experimental</span>
+                    <h1 class="design-title">Regression Discontinuity</h1>
+                    <p class="design-definition">Exploits a threshold or cutoff that determines treatment assignment, comparing outcomes for units just above versus just below the threshold where assignment is essentially random.</p>
+                    <p class="citation-note">Source: Shadish et al., Experimental and Quasi-Experimental Designs (2002); Lash et al., Modern Epidemiology (2021)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Cannot randomize</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Assignment based on cutoff</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Continuous running variable</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">RDD</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Treatment assigned based on whether a continuous variable exceeds a threshold</li>
+                        <li>Units just above and below the cutoff are similar except for treatment</li>
+                        <li>Effect estimated at the discontinuity point</li>
+                        <li>Local average treatment effect (at the threshold only)</li>
+                        <li>Requires that units cannot precisely manipulate their position</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when eligibility for a program or treatment is determined by a cutoff on a continuous variable (age, income, test score, performance metric). Most credible when units cannot manipulate their position relative to the threshold.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Strong causal identification at cutoff</li>
+                                <li>Uses observational data</li>
+                                <li>Transparent identification strategy</li>
+                                <li>Mimics local randomization</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Effect only at the threshold</li>
+                                <li>Manipulation of running variable threatens validity</li>
+                                <li>Requires sufficient data near cutoff</li>
+                                <li>Sensitive to functional form</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">Medicare eligibility begins at age 65. You compare healthcare utilization and spending for patients just under versus just over 65.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">Hospitals with fewer than 25 beds qualify for Critical Access Hospital designation. You compare financial performance of hospitals just above versus just below the threshold.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 3</div>
+                        <p class="example-text">Patients with a BMI at or above 40 qualify for bariatric surgery coverage. You compare weight loss outcomes for patients just above versus just below the threshold.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pre-Post with Comparison -->
+            <div class="design-card" id="prepost">
+                <div class="design-header">
+                    <span class="design-category-tag quasi">Quasi-Experimental</span>
+                    <h1 class="design-title">Pre-Post with Comparison Group</h1>
+                    <p class="design-definition">Measures outcomes before and after an intervention in a treatment group, comparing to a non-equivalent control group that did not receive the intervention.</p>
+                    <p class="citation-note">Source: Shadish et al., Experimental and Quasi-Experimental Designs (2002); Shi, Health Services Research Methods (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Cannot randomize</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Intervention exists</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">One pre, one post measurement</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Non-equivalent comparison</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Pre-Post</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Two time points: before and after intervention</li>
+                        <li>Comparison group is not randomly assigned</li>
+                        <li>Weaker than DiD (less formal trend modeling)</li>
+                        <li>Vulnerable to selection bias and regression to mean</li>
+                        <li>Comparison group helps rule out some threats to validity</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when you have limited time points (only one before and one after), cannot randomize, and have access to a comparison group. Weaker than ITS or DiD but sometimes the only feasible option.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Better than pre-post alone</li>
+                                <li>Feasible with limited data</li>
+                                <li>Comparison helps with some confounders</li>
+                                <li>Simple to implement</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Selection bias in comparison group</li>
+                                <li>Cannot model trends with two points</li>
+                                <li>Regression to mean</li>
+                                <li>Weaker causal inference</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">A hospital implemented bedside shift reporting. You measure patient satisfaction before and after, comparing to a similar unit that did not implement the change.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">One clinic implemented team-based care. You compare patient satisfaction before and after to a nearby clinic that maintained the traditional model.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Natural Experiment -->
+            <div class="design-card" id="natural">
+                <div class="design-header">
+                    <span class="design-category-tag quasi">Quasi-Experimental</span>
+                    <h1 class="design-title">Natural Experiment</h1>
+                    <p class="design-definition">Exploits an exogenous event or shock that creates variation in exposure, approximating random assignment without researcher manipulation.</p>
+                    <p class="citation-note">Source: Shadish et al., Experimental and Quasi-Experimental Designs (2002); Lash et al., Modern Epidemiology (2021)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Cannot randomize</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Exogenous shock occurred</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Creates quasi-random variation</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Natural Experiment</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Exposure determined by external events beyond researcher or subject control</li>
+                        <li>Event creates treatment/control groups not based on choice</li>
+                        <li>Examples: natural disasters, policy changes, unexpected closures</li>
+                        <li>Credibility depends on exogeneity of the shock</li>
+                        <li>Often combined with DiD or ITS analysis</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when an unexpected event creates variation in exposure that is plausibly unrelated to potential outcomes. The researcher does not create the experiment but recognizes and exploits it. Requires careful argument that the shock is truly exogenous.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Approximates randomization</li>
+                                <li>Real-world external validity</li>
+                                <li>Studies otherwise unethical questions</li>
+                                <li>Uses observational data</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Exogeneity assumption often debatable</li>
+                                <li>Cannot be replicated</li>
+                                <li>Generalizability may be limited</li>
+                                <li>Opportunistic, not planned</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">A hurricane forced one hospital to close, shifting patients to nearby facilities. You examine how the sudden volume increase affected quality at receiving hospitals.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">A cyberattack shut down a hospital's EHR for three weeks. You study medication error rates during the downtime compared to the same period at unaffected hospitals.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 3</div>
+                        <p class="example-text">A large insurer unexpectedly exited a state's ACA marketplace. You study how the sudden coverage disruption affected ED utilization compared to states with stable markets.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prospective Cohort -->
+            <div class="design-card" id="prospective-cohort">
+                <div class="design-header">
+                    <span class="design-category-tag observational">Observational</span>
+                    <h1 class="design-title">Prospective Cohort Study</h1>
+                    <p class="design-definition">Enrolls participants based on exposure status and follows them forward in time to observe the occurrence of outcomes.</p>
+                    <p class="citation-note">Source: Lash et al., Modern Epidemiology (2021); Celentano & Szklo, Gordis Epidemiology (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">No intervention</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Start with exposure</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Follow forward</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Prospective Cohort</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Participants enrolled at baseline, before outcomes occur</li>
+                        <li>Exposure measured at or before enrollment</li>
+                        <li>Follow-up continues until outcome or end of study</li>
+                        <li>Can measure incidence rates and relative risks</li>
+                        <li>Temporal sequence is clear (exposure precedes outcome)</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when you want to establish temporal sequence, measure incidence, study multiple outcomes from a single exposure, or when the exposure is rare. Appropriate when outcomes take time to develop and you can afford long follow-up.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Establishes temporal sequence</li>
+                                <li>Can calculate incidence</li>
+                                <li>Multiple outcomes from one exposure</li>
+                                <li>Reduces recall bias</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Time-consuming and expensive</li>
+                                <li>Loss to follow-up</li>
+                                <li>Inefficient for rare outcomes</li>
+                                <li>Exposure may change over time</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">You enroll 2,000 nurses and follow them for 5 years, measuring work hours and tracking incident cardiovascular disease.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">Researchers recruit 3,000 healthcare workers at the start of the pandemic and follow them for two years, measuring infection control behaviors and tracking COVID-19 infections.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Retrospective Cohort -->
+            <div class="design-card" id="retrospective-cohort">
+                <div class="design-header">
+                    <span class="design-category-tag observational">Observational</span>
+                    <h1 class="design-title">Retrospective Cohort Study</h1>
+                    <p class="design-definition">Uses existing historical data to identify a cohort based on past exposure and follows them through historical records to observe outcomes that have already occurred.</p>
+                    <p class="citation-note">Source: Lash et al., Modern Epidemiology (2021); Celentano & Szklo, Gordis Epidemiology (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">No intervention</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Start with exposure</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Use historical data</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Retrospective Cohort</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Cohort identified from historical records</li>
+                        <li>Both exposure and outcome have already occurred</li>
+                        <li>Still follows cohort logic: start with exposure, follow to outcome</li>
+                        <li>Faster and cheaper than prospective cohort</li>
+                        <li>Limited to variables collected in existing data</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when good historical data exists, when outcomes have long latency, when prospective follow-up is impractical, or when you need results quickly. Common in health services research using claims, EHR, or registry data.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Faster and less expensive</li>
+                                <li>No loss to follow-up</li>
+                                <li>Maintains temporal sequence</li>
+                                <li>Large sample sizes possible</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Limited to available variables</li>
+                                <li>Data quality concerns</li>
+                                <li>Missing confounders</li>
+                                <li>Selection into data source</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">Using claims data from 2015-2022, you identify patients who received a new surgical technique versus the traditional approach and compare complication rates.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">Using tumor registry data, you compare survival for cancer patients treated at high-volume versus low-volume hospitals.</p>
+                    </div>
+                </div>
+
+                <div class="confusion-box">
+                    <div class="confusion-title">⚠ Common Confusion</div>
+                    <div class="confusion-content">
+                        <p><strong>Retrospective Cohort vs. Case-Control:</strong> Both use historical data, but the starting point differs. Retrospective cohort starts with exposure status and follows to outcome. Case-control starts with outcome status and looks back at exposure. If you are comparing patients who received Treatment A vs. Treatment B on subsequent outcomes, it is a retrospective cohort.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case-Control -->
+            <div class="design-card" id="case-control">
+                <div class="design-header">
+                    <span class="design-category-tag observational">Observational</span>
+                    <h1 class="design-title">Case-Control Study</h1>
+                    <p class="design-definition">Identifies individuals with the outcome (cases) and without the outcome (controls), then looks backward to compare their prior exposures.</p>
+                    <p class="citation-note">Source: Lash et al., Modern Epidemiology (2021); Celentano & Szklo, Gordis Epidemiology (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">No intervention</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Start with outcome</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Look back at exposure</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Case-Control</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Cases defined by presence of outcome</li>
+                        <li>Controls selected from same source population without outcome</li>
+                        <li>Exposure history compared between cases and controls</li>
+                        <li>Measures odds ratio, not incidence or relative risk</li>
+                        <li>Efficient for rare outcomes</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when the outcome is rare, when you need to study multiple exposures for a single outcome, or when prospective follow-up is impractical. Control selection is critical and must represent the source population.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Efficient for rare outcomes</li>
+                                <li>Can study multiple exposures</li>
+                                <li>Faster and cheaper</li>
+                                <li>Feasible for diseases with long latency</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Cannot calculate incidence</li>
+                                <li>Recall bias</li>
+                                <li>Control selection bias</li>
+                                <li>Temporal sequence may be unclear</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">You identify 200 patients who developed hospital-acquired C. diff and 400 matched patients who did not, then examine prior antibiotic exposure.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">Researchers identify 75 hospitals that closed and 150 that remained open, then look back at financial and market characteristics.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nested Case-Control -->
+            <div class="design-card" id="nested-case-control">
+                <div class="design-header">
+                    <span class="design-category-tag observational">Observational</span>
+                    <h1 class="design-title">Nested Case-Control Study</h1>
+                    <p class="design-definition">A case-control study conducted within an existing cohort, sampling controls from cohort members who are at risk at the time each case occurs.</p>
+                    <p class="citation-note">Source: Lash et al., Modern Epidemiology (2021); Celentano & Szklo, Gordis Epidemiology (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Have existing cohort</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Outcome is rare</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Want efficiency</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Nested Case-Control</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Cases and controls drawn from a defined cohort</li>
+                        <li>Controls matched on time at risk (incidence density sampling)</li>
+                        <li>Exposure data often already collected in cohort</li>
+                        <li>More efficient than analyzing full cohort</li>
+                        <li>Preserves benefits of cohort design while reducing costs</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when you have an existing cohort with expensive exposure measurements, the outcome is relatively rare, and you want the efficiency of case-control design while maintaining the advantages of a cohort framework.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">Within a cohort of 10,000 Medicare patients, you identify the 300 who developed acute kidney injury and sample 600 controls from the same cohort to study risk factors efficiently.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">Within a cohort of 50,000 commercially insured patients, you identify the 500 who declared bankruptcy and sample 1,000 controls from the same cohort to study medical debt factors.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case-Cohort -->
+            <div class="design-card" id="case-cohort">
+                <div class="design-header">
+                    <span class="design-category-tag observational">Observational</span>
+                    <h1 class="design-title">Case-Cohort Study</h1>
+                    <p class="design-definition">Selects a random subcohort at baseline and compares all cases that arise during follow-up to this subcohort, regardless of whether subcohort members become cases.</p>
+                    <p class="citation-note">Source: Lash et al., Modern Epidemiology (2021); Celentano & Szklo, Gordis Epidemiology (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Have existing cohort</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Multiple outcomes of interest</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Same comparison group for all</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Case-Cohort</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Random subcohort selected at baseline</li>
+                        <li>Subcohort serves as comparison for all outcomes</li>
+                        <li>Cases compared to subcohort (some cases may be in subcohort)</li>
+                        <li>Can study multiple outcomes with same subcohort</li>
+                        <li>Does not require matching on time</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when you want to study multiple outcomes using the same comparison group, when exposure measurements are expensive, or when you want a simpler sampling scheme than nested case-control.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">From a cohort of 8,000 hospital employees, you select a random subcohort of 1,000 at baseline. When burnout events occur, you compare cases to the subcohort regardless of their outcome status.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">From a cohort of 15,000 patients starting a new medication, you select a random subcohort of 1,500. When adverse events occur over follow-up, cases are compared to the subcohort.</p>
+                    </div>
+                </div>
+
+                <div class="confusion-box">
+                    <div class="confusion-title">⚠ Common Confusion</div>
+                    <div class="confusion-content">
+                        <p><strong>Nested Case-Control vs. Case-Cohort:</strong> In nested case-control, controls are sampled at each case occurrence (incidence density sampling) and cannot be reused. In case-cohort, a single subcohort is selected at baseline and used as the comparison for all cases and all outcomes. Case-cohort is more flexible for multiple outcomes; nested case-control is more efficient for a single outcome.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cross-Sectional -->
+            <div class="design-card" id="cross-sectional">
+                <div class="design-header">
+                    <span class="design-category-tag observational">Observational</span>
+                    <h1 class="design-title">Cross-Sectional Study</h1>
+                    <p class="design-definition">Measures exposure and outcome at the same point in time, providing a snapshot of the population at a single moment.</p>
+                    <p class="citation-note">Source: Lash et al., Modern Epidemiology (2021); Celentano & Szklo, Gordis Epidemiology (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">No intervention</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Single time point</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Exposure and outcome together</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Cross-Sectional</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Exposure and outcome measured simultaneously</li>
+                        <li>No follow-up period</li>
+                        <li>Cannot establish temporal sequence</li>
+                        <li>Measures prevalence, not incidence</li>
+                        <li>Useful for descriptive epidemiology</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use for descriptive purposes, prevalence estimation, hypothesis generation, or when studying stable characteristics. Not appropriate when temporal sequence matters or when studying rare outcomes.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Fast and inexpensive</li>
+                                <li>No loss to follow-up</li>
+                                <li>Good for prevalence</li>
+                                <li>Generates hypotheses</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Cannot establish causation</li>
+                                <li>Temporal ambiguity</li>
+                                <li>Prevalence-incidence bias</li>
+                                <li>Not for rare outcomes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">You survey 500 hospital administrators at one point in time about leadership style and organizational culture.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">Using one year of HCAHPS data, you examine whether patient experience scores differ by hospital ownership type.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 3</div>
+                        <p class="example-text">A national physician survey asks about burnout symptoms and EHR usability simultaneously.</p>
+                    </div>
+                </div>
+
+                <div class="confusion-box">
+                    <div class="confusion-title">⚠ Common Confusion</div>
+                    <div class="confusion-content">
+                        <p><strong>Cross-Sectional vs. Retrospective Cohort with Secondary Data:</strong> Using administrative data does not make a study cross-sectional. If you track patients from exposure to outcome over time (even using historical claims), it is a retrospective cohort. Cross-sectional means exposure and outcome are measured at the same moment with no temporal separation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ecological -->
+            <div class="design-card" id="ecological">
+                <div class="design-header">
+                    <span class="design-category-tag observational">Observational</span>
+                    <h1 class="design-title">Ecological Study</h1>
+                    <p class="design-definition">Analyzes data at the group or population level rather than the individual level, correlating aggregate exposures with aggregate outcomes.</p>
+                    <p class="citation-note">Source: Lash et al., Modern Epidemiology (2021); Celentano & Szklo, Gordis Epidemiology (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">No intervention</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Only aggregate data</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Group-level analysis</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Ecological</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Unit of analysis is the group (county, state, country)</li>
+                        <li>Cannot link individual exposures to individual outcomes</li>
+                        <li>Subject to ecological fallacy</li>
+                        <li>Useful for generating hypotheses about population-level effects</li>
+                        <li>Often uses publicly available aggregate data</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when only aggregate data are available, when studying population-level exposures (policies, environmental factors), or for hypothesis generation. Results cannot be used to infer individual-level relationships.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Uses readily available data</li>
+                                <li>Inexpensive</li>
+                                <li>Good for population-level exposures</li>
+                                <li>Generates hypotheses</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>Ecological fallacy</li>
+                                <li>Cannot infer individual relationships</li>
+                                <li>Confounding at group level</li>
+                                <li>Limited causal inference</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">You correlate county-level uninsurance rates with county-level preventable hospitalization rates across 500 counties.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">Researchers examine whether states with higher physician density have lower mortality rates using state-level aggregate data.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 3</div>
+                        <p class="example-text">A study correlates state-level scope of practice regulations with nurse practitioner workforce density.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case Series -->
+            <div class="design-card" id="case-series">
+                <div class="design-header">
+                    <span class="design-category-tag observational">Observational</span>
+                    <h1 class="design-title">Case Series</h1>
+                    <p class="design-definition">Describes the characteristics and outcomes of a group of patients with a particular condition or exposure, without a comparison group.</p>
+                    <p class="citation-note">Source: Celentano & Szklo, Gordis Epidemiology (2019); Shi, Health Services Research Methods (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">No intervention</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Describing cases only</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">No comparison group</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Case Series</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Describes a series of cases with similar characteristics</li>
+                        <li>No comparison or control group</li>
+                        <li>Cannot test hypotheses about associations</li>
+                        <li>Useful for rare conditions or new phenomena</li>
+                        <li>Often the first report of a new disease or adverse event</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use to describe rare conditions, generate hypotheses, report unusual presentations or adverse events, or as early signals of emerging health issues. Not for testing associations or establishing causation.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>First signal of new problems</li>
+                                <li>Describes rare conditions</li>
+                                <li>Generates hypotheses</li>
+                                <li>Quick to conduct</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>No comparison group</li>
+                                <li>Cannot test associations</li>
+                                <li>Selection bias</li>
+                                <li>No denominator</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">A hospital reports on 15 patients who experienced a rare adverse reaction to a new implant, describing patient characteristics and outcomes.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">A hospital reports on eight cases of a rare infection linked to contaminated equipment.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Systematic Review -->
+            <div class="design-card" id="systematic-review">
+                <div class="design-header">
+                    <span class="design-category-tag secondary">Secondary Research</span>
+                    <h1 class="design-title">Systematic Review</h1>
+                    <p class="design-definition">A comprehensive, protocol-driven synthesis of all available evidence on a specific research question, using systematic methods to identify, select, appraise, and synthesize studies.</p>
+                    <p class="citation-note">Source: Higgins et al., Cochrane Handbook for Systematic Reviews of Interventions (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Synthesizing existing studies</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Comprehensive search</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Critical appraisal</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Narrative synthesis</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Systematic Review</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Pre-specified protocol and research question</li>
+                        <li>Comprehensive search across multiple databases</li>
+                        <li>Explicit inclusion/exclusion criteria</li>
+                        <li>Critical appraisal of study quality</li>
+                        <li>Transparent, reproducible methods (often follows PRISMA)</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when you want to comprehensively summarize evidence on a focused question, inform clinical guidelines or policy, identify research gaps, or resolve conflicting findings in the literature.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">You comprehensively search databases for all studies examining the effect of hospital nurse staffing on patient mortality, following PRISMA guidelines.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">Researchers compile all studies examining the relationship between hospital competition and quality, critically appraising each study's methods.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meta-Analysis -->
+            <div class="design-card" id="meta-analysis">
+                <div class="design-header">
+                    <span class="design-category-tag secondary">Secondary Research</span>
+                    <h1 class="design-title">Meta-Analysis</h1>
+                    <p class="design-definition">A statistical technique that quantitatively combines results from multiple studies to produce a pooled estimate of effect, typically conducted within a systematic review.</p>
+                    <p class="citation-note">Source: Higgins et al., Cochrane Handbook for Systematic Reviews of Interventions (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Have systematic review</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Studies are combinable</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Quantitative pooling</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Meta-Analysis</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Statistically combines effect estimates from multiple studies</li>
+                        <li>Produces pooled effect size with confidence interval</li>
+                        <li>Assesses heterogeneity across studies</li>
+                        <li>Increases statistical power</li>
+                        <li>Requires studies measuring similar outcomes and exposures</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when multiple studies address the same question with comparable designs and outcomes, when individual studies are underpowered, or when you want to explore sources of heterogeneity across studies.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">After completing a systematic review, you statistically pool effect sizes from 25 RCTs of care coordination interventions to estimate an overall effect.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">After a systematic review of 40 observational studies on hospitalist staffing and outcomes, you pool adjusted odds ratios to estimate an overall association.</p>
+                    </div>
+                </div>
+
+                <div class="confusion-box">
+                    <div class="confusion-title">⚠ Common Confusion</div>
+                    <div class="confusion-content">
+                        <p><strong>Systematic Review vs. Meta-Analysis:</strong> A systematic review is a method for comprehensively identifying and synthesizing studies. A meta-analysis is a statistical technique for pooling results. You can have a systematic review without meta-analysis (if studies are too heterogeneous to pool), but meta-analysis should always be conducted within a systematic review framework.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scoping Review -->
+            <div class="design-card" id="scoping-review">
+                <div class="design-header">
+                    <span class="design-category-tag secondary">Secondary Research</span>
+                    <h1 class="design-title">Scoping Review</h1>
+                    <p class="design-definition">Maps the existing literature on a broad topic to identify key concepts, evidence gaps, and types of evidence available, without synthesizing or appraising study quality.</p>
+                    <p class="citation-note">Source: Higgins et al., Cochrane Handbook for Systematic Reviews of Interventions (2019)</p>
+                </div>
+
+                <div class="decision-path">
+                    <div class="decision-path-title">Decision Path</div>
+                    <div class="decision-steps">
+                        <span class="decision-step">Exploring a broad topic</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Mapping literature</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Identifying gaps</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">No quantitative synthesis</span>
+                        <span class="decision-arrow">→</span>
+                        <span class="decision-step">Scoping Review</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Key Characteristics</h2>
+                    <ul class="characteristics-list">
+                        <li>Broad research question</li>
+                        <li>Maps the extent and nature of evidence</li>
+                        <li>Does not critically appraise study quality</li>
+                        <li>Does not pool results quantitatively</li>
+                        <li>Identifies gaps and informs future research priorities</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">When to Use</h2>
+                    <div class="section-content">
+                        <p>Use when the research area is emerging or heterogeneous, when you want to identify types and sources of evidence, when clarifying concepts or definitions, or as a precursor to a systematic review.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="two-column">
+                        <div class="strength-box">
+                            <div class="box-title">Strengths</div>
+                            <ul class="box-list">
+                                <li>Maps broad, complex topics</li>
+                                <li>Identifies research gaps</li>
+                                <li>Informs research agendas</li>
+                                <li>Flexible inclusion criteria</li>
+                            </ul>
+                        </div>
+                        <div class="limitation-box">
+                            <div class="box-title">Limitations</div>
+                            <ul class="box-list">
+                                <li>No quality assessment</li>
+                                <li>Cannot answer effectiveness questions</li>
+                                <li>May lack depth</li>
+                                <li>Boundary setting can be difficult</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Health Services Examples</h2>
+                    <div class="example-card">
+                        <div class="example-label">Example 1</div>
+                        <p class="example-text">You map the existing literature on artificial intelligence applications in hospital operations without restricting to specific outcomes or synthesizing effect sizes.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-label">Example 2</div>
+                        <p class="example-text">Researchers survey all published frameworks for measuring hospital financial distress without quantitative synthesis.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const navItems = document.querySelectorAll('.nav-item');
+        const designCards = document.querySelectorAll('.design-card');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const target = item.getAttribute('data-target');
+                
+                // Update nav
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                
+                // Update content
+                designCards.forEach(card => card.classList.remove('active'));
+                document.getElementById(target).classList.add('active');
+
+                // Close mobile sidebar
+                document.getElementById('sidebar').classList.remove('mobile-show');
+
+                // Scroll to top of content
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Mobile navigation
+        document.getElementById('mobile-nav-btn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.add('mobile-show');
+        });
+
+        document.getElementById('sidebar-close').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.remove('mobile-show');
+        });
+    </script>
+</body>
+</html>
